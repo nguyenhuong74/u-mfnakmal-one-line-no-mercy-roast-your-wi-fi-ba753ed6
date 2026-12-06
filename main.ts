@@ -17,8 +17,12 @@ function validate(line: string): void {
   }
 }
 
-validate(LINE);
+// Normalize before validation/writing so stray surrounding or repeated
+// whitespace cannot push the entry over the limit or break the one-line rule.
+const normalizedLine = LINE.trim().replace(/\s+/g, " ");
+
+validate(normalizedLine);
 
 const outputDir = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, "entry.txt"), LINE, "utf8");
+writeFileSync(join(outputDir, "entry.txt"), normalizedLine, "utf8");
